@@ -1,0 +1,20 @@
+name = "imantas-auth"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+[vars]
+APP_NAME = "IMANTAS"
+BETTER_AUTH_URL = "https://auth.imantas.de"
+AUTH_ALLOWED_ORIGINS = "http://localhost:5173,http://localhost:8787,http://localhost:8789,https://home.imantas.de,https://vacation.imantas.de,https://news.imantas.de,https://music.imantas.de,https://www.imantas.de"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "imantas-auth"
+database_id = "1b111e81-3cfb-465e-9ae1-6345848449f1"
+migrations_dir = "migrations"

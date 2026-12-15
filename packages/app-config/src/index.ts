@@ -1,0 +1,52 @@
+export type ImantasApp = {
+  id: "home" | "vacation" | "news" | "music" | "profile";
+  name: string;
+  url: string;
+  description: string;
+  requiresAuth: boolean;
+};
+
+export const HOME_URL = "https://home.imantas.de";
+export const AUTH_URL = "https://auth.imantas.de";
+
+export const apps: readonly ImantasApp[] = [
+  {
+    id: "home",
+    name: "Home",
+    url: HOME_URL,
+    description: "Deine IMANTAS-Apps",
+    requiresAuth: false
+  },
+  {
+    id: "vacation",
+    name: "Urlaubsplaner",
+    url: "https://vacation.imantas.de",
+    description: "Urlaub, Überstunden und Feiertage planen",
+    requiresAuth: true
+  },
+  {
+    id: "news",
+    name: "Briefing",
+    url: "https://news.imantas.de",
+    description: "Dein persönlicher Nachrichtenüberblick",
+    requiresAuth: true
+  },
+  {
+    id: "music",
+    name: "Klaviertraining",
+    url: "https://music.imantas.de",
+    description: "Harmonie hören, verstehen und üben",
+    requiresAuth: true
+  },
+  {
+    id: "profile",
+    name: "Portfolio",
+    url: "https://www.imantas.de",
+    description: "Öffentliches Produkt- und Ingenieurprofil",
+    requiresAuth: false
+  }
+] as const;
+
+export function getApp(id: ImantasApp["id"]) {
+  return apps.find((app) => app.id === id);
+}

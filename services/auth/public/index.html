@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>IMANTAS Konto</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <a class="brand" href="https://home.imantas.de">IMANTAS</a>
+      <section class="card">
+        <p class="eyebrow">Ein Konto für alle Apps</p>
+        <h1 id="title">Willkommen zurück</h1>
+        <div class="tabs">
+          <button class="active" data-mode="sign-in" type="button">Anmelden</button>
+          <button data-mode="sign-up" type="button">Registrieren</button>
+        </div>
+        <form id="auth-form">
+          <label class="name-field" hidden>Name<input name="name" autocomplete="name" maxlength="100"></label>
+          <label class="email-field">E-Mail<input name="email" type="email" autocomplete="email" required></label>
+          <label>Passwort<input name="password" type="password" minlength="10" autocomplete="current-password" required></label>
+          <p id="error" class="error" role="alert"></p>
+          <button class="submit" type="submit">Weiter</button>
+        </form>
+        <button id="forgot" class="text-button" type="button">Passwort vergessen?</button>
+        <p class="status" id="status"></p>
+      </section>
+    </main>
+  </body>
+</html>
