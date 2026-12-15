@@ -38,8 +38,11 @@ jobs:
             platform-client \
             app-shell
           do
-            pnpm --dir "packages/$package" publish \
-              --access public \
-              --provenance \
-              --no-git-checks
+            (
+              cd "packages/$package"
+              pnpm publish \
+                --access public \
+                --provenance \
+                --no-git-checks
+            )
           done
