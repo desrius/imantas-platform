@@ -27,8 +27,6 @@ jobs:
       - run: pnpm build
       - run: pnpm test
       - name: Publish packages in dependency order
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           for package in \
             design-tokens \

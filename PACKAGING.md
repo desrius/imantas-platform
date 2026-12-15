@@ -6,19 +6,24 @@ The configured default is the public `https://registry.npmjs.org` registry. This
 consumer setup and matches the release workflow.
 
 1. Confirm that you own the `@imantas` npm scope.
-2. In the repository on GitHub, open **Settings → Secrets and variables → Actions**.
-3. Prefer npm trusted publishing and link this repository/workflow to the npm packages. A release
-   token can alternatively be stored as `NPM_TOKEN`, but trusted publishing avoids a long-lived
-   token.
-4. Update package versions:
+2. For a package's first release, publish it interactively once with your normal npm account and a
+   one-time password.
+3. In the npm package settings, add this GitHub repository as a trusted publisher:
+   - Owner: `desrius`
+   - Repository: `imantas-platform`
+   - Workflow: `publish-packages.yml`
+   - Environment: leave empty
+4. Do not create an `NPM_TOKEN` GitHub secret. The workflow publishes through GitHub's short-lived
+   OIDC identity.
+5. Update package versions:
 
    ```bash
    cd packages/app-shell
    pnpm version patch
    ```
 
-5. Commit and push the version changes.
-6. Create a GitHub release or run **Publish shared packages** manually.
+6. Commit and push the version changes.
+7. Create a GitHub release or run **Publish shared packages** manually.
 
 Each release:
 
