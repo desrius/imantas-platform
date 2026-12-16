@@ -1,5 +1,5 @@
 {
-  "name": "@imantas/auth-service",
+  "name": "@desrius/auth-service",
   "private": true,
   "type": "module",
   "scripts": {

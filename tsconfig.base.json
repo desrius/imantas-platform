@@ -11,8 +11,8 @@
     "noEmit": true,
     "baseUrl": ".",
     "paths": {
-      "@imantas/app-config": ["packages/app-config/src/index.ts"],
-      "@imantas/auth-client": ["packages/auth-client/src/index.ts"]
+      "@desrius/app-config": ["packages/app-config/src/index.ts"],
+      "@desrius/auth-client": ["packages/auth-client/src/index.ts"]
     },
     "lib": ["ES2022", "DOM", "DOM.Iterable"]
   }

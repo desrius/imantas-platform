@@ -1,5 +1,5 @@
 {
-  "name": "@imantas/platform-client",
+  "name": "@desrius/platform-client",
   "version": "0.1.0",
   "type": "module",
   "exports": {
@@ -15,10 +15,19 @@
     "test": "node --test"
   },
   "dependencies": {
-    "@imantas/app-config": "workspace:*",
-    "@imantas/auth-client": "workspace:*"
+    "@desrius/app-config": "workspace:*",
+    "@desrius/auth-client": "workspace:*"
   },
   "devDependencies": {
     "typescript": "^5.9.3"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/desrius/imantas-platform.git",
+    "directory": "packages/platform-client"
   }
 }

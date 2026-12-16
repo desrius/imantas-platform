@@ -5,24 +5,24 @@ Shared identity and UI infrastructure for the independently deployed IMANTAS app
 ## Repositories and ownership
 
 - `services/auth`: the single Better Auth/D1 identity service deployed at `auth.imantas.de`.
-- `@imantas/auth-client`: browser session, sign-out and short-lived access-token client.
-- `@imantas/auth-server`: server-side JWT verification against the auth service JWKS.
-- `@imantas/app-config`: typed app catalogue and canonical platform origins.
-- `@imantas/design-tokens`: framework-neutral CSS variables and TypeScript constants.
-- `@imantas/platform-client`: shared auth plus platform metadata client.
-- `@imantas/app-shell`: reusable React header, app switcher and account action slot.
+- `@desrius/auth-client`: browser session, sign-out and short-lived access-token client.
+- `@desrius/auth-server`: server-side JWT verification against the auth service JWKS.
+- `@desrius/app-config`: typed app catalogue and canonical platform origins.
+- `@desrius/design-tokens`: framework-neutral CSS variables and TypeScript constants.
+- `@desrius/platform-client`: shared auth plus platform metadata client.
+- `@desrius/app-shell`: reusable React header, app switcher and account action slot.
 
 Product data stays in each app repository. A user ID from the shared service is the only identity
 coupling point.
 
 ## Authentication flow
 
-1. An app asks `@imantas/auth-client` for the central session.
+1. An app asks `@desrius/auth-client` for the central session.
 2. If no session exists, the app redirects to `auth.imantas.de?returnTo=...`.
 3. The browser stores Better Auth's host-only `HttpOnly` cookie on the auth origin.
 4. The client exchanges that session for a 15-minute JWT from `/api/auth/token`.
 5. The app sends the JWT as a Bearer token. Its backend validates signature, issuer, audience and
-   expiry through `@imantas/auth-server`.
+   expiry through `@desrius/auth-server`.
 
 No access token or session token is written to `localStorage`.
 
@@ -49,7 +49,7 @@ pnpm exec wrangler dev --local
 3. Set `BETTER_AUTH_SECRET`, `RESEND_API_KEY` and `RESET_EMAIL_FROM` as Worker secrets.
 4. Set `BETTER_AUTH_URL=https://auth.imantas.de`.
 5. Keep each allowed app origin explicit in `AUTH_ALLOWED_ORIGINS`.
-6. Publish the packages to an npm scope and update each app from pinned bootstrap dependencies.
+6. Publish the `@desrius` packages to GitHub Packages and update each app from pinned versions.
 7. Rotate the auth secret only through a planned session-invalidation rollout.
 
 ## Phase 2 shared UI
@@ -57,9 +57,9 @@ pnpm exec wrangler dev --local
 React apps consume the published packages by name:
 
 ```tsx
-import "@imantas/design-tokens/styles.css";
-import "@imantas/app-shell/styles.css";
-import { AppShell } from "@imantas/app-shell";
+import "@desrius/design-tokens/styles.css";
+import "@desrius/app-shell/styles.css";
+import { AppShell } from "@desrius/app-shell";
 
 <AppShell appId="music" appName="Klaviertraining">
   <Lesson />
@@ -67,10 +67,10 @@ import { AppShell } from "@imantas/app-shell";
 ```
 
 `AppShell`, `AppHeader`, `HomeLink` and `UserMenu` are one shared implementation. The canonical
-Home URL is defined once in `@imantas/app-config`. Product navigation and account-specific actions
+Home URL is defined once in `@desrius/app-config`. Product navigation and account-specific actions
 stay in the consuming app through props and slots.
 
-See [PACKAGING.md](PACKAGING.md) for public npm publication and private registry setup.
+See [PACKAGING.md](PACKAGING.md) for GitHub Packages publishing and consumer setup.
 
 ## Existing vacation-planner account migration
 

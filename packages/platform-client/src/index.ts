@@ -1,5 +1,5 @@
-import { apps, type ImantasApp } from "@imantas/app-config";
-import { createAuthClient, type AuthSession } from "@imantas/auth-client";
+import { apps, type ImantasApp } from "@desrius/app-config";
+import { createAuthClient, type AuthSession } from "@desrius/auth-client";
 
 export { apps, type ImantasApp };
 export type { AuthSession };

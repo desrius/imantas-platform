@@ -20,7 +20,7 @@ importers:
 
   packages/app-shell:
     dependencies:
-      '@imantas/app-config':
+      '@desrius/app-config':
         specifier: workspace:*
         version: link:../app-config
     devDependencies:
@@ -64,10 +64,10 @@ importers:
 
   packages/platform-client:
     dependencies:
-      '@imantas/app-config':
+      '@desrius/app-config':
         specifier: workspace:*
         version: link:../app-config
-      '@imantas/auth-client':
+      '@desrius/auth-client':
         specifier: workspace:*
         version: link:../auth-client
     devDependencies:

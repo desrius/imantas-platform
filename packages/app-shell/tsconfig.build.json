@@ -5,7 +5,7 @@
     "outDir": "dist",
     "rootDir": "src",
     "paths": {
-      "@imantas/app-config": ["packages/app-config/dist/index.d.ts"]
+      "@desrius/app-config": ["packages/app-config/dist/index.d.ts"]
     }
   }
 }

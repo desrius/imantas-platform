@@ -1,6 +1,6 @@
 {
-  "name": "@imantas/app-shell",
-  "version": "0.1.0",
+  "name": "@desrius/app-shell",
+  "version": "0.1.1",
   "type": "module",
   "exports": {
     ".": {
@@ -9,14 +9,17 @@
     },
     "./styles.css": "./src/styles.css"
   },
-  "files": ["dist", "src/styles.css"],
+  "files": [
+    "dist",
+    "src/styles.css"
+  ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json",
     "test": "pnpm run build && node --test \"test/*.test.mjs\""
   },
   "dependencies": {
-    "@imantas/app-config": "workspace:*"
+    "@desrius/app-config": "workspace:*"
   },
   "peerDependencies": {
     "react": "^19.0.0"
@@ -29,8 +32,7 @@
     "typescript": "^5.9.3"
   },
   "publishConfig": {
-    "access": "public",
-    "provenance": true
+    "registry": "https://npm.pkg.github.com"
   },
   "license": "MIT",
   "repository": {

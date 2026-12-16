@@ -1,5 +1,5 @@
 {
-  "name": "@imantas/design-tokens",
+  "name": "@desrius/design-tokens",
   "version": "0.1.0",
   "type": "module",
   "exports": {
@@ -17,5 +17,14 @@
   },
   "devDependencies": {
     "typescript": "^5.9.3"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/desrius/imantas-platform.git",
+    "directory": "packages/design-tokens"
   }
 }

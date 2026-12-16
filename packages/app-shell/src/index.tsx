@@ -1,4 +1,4 @@
-import { apps, HOME_URL, type ImantasApp } from "@imantas/app-config";
+import { apps, HOME_URL, type ImantasApp } from "@desrius/app-config";
 import type { ReactNode } from "react";
 
 export type LocalNavigationItem = {
