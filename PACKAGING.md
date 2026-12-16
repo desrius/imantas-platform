@@ -62,14 +62,6 @@ pnpm remove @imantas/app-shell @imantas/design-tokens
 pnpm add @desrius/app-shell@^0.1.0 @desrius/design-tokens@^0.1.0
 ```
 
-With npm:
-
-```bash
-export NODE_AUTH_TOKEN=github_personal_access_token
-npm uninstall @imantas/app-shell @imantas/design-tokens
-npm install @desrius/app-shell@^0.1.0 @desrius/design-tokens@^0.1.0
-```
-
 Update source imports to the new scope:
 
 ```ts
