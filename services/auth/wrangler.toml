@@ -11,7 +11,7 @@ not_found_handling = "single-page-application"
 [vars]
 APP_NAME = "IMANTAS"
 BETTER_AUTH_URL = "https://auth.imantas.de"
-AUTH_ALLOWED_ORIGINS = "http://localhost:5173,http://localhost:8787,http://localhost:8789,https://home.imantas.de,https://vacation.imantas.de,https://news.imantas.de,https://music.imantas.de,https://www.imantas.de"
+AUTH_ALLOWED_ORIGINS = "http://localhost:5173,http://localhost:8787,http://localhost:8789,https://home.imantas.de,https://vacation.imantas.de,https://news.imantas.de,https://music.imantas.de,https://www.imantas.de,https://contracts.imantas.de"
 
 [[d1_databases]]
 binding = "DB"
