@@ -1,5 +1,5 @@
 export type ImantasApp = {
-  id: "home" | "vacation" | "news" | "music" | "profile";
+  id: "home" | "vacation" | "contracts" | "news" | "music" | "profile";
   name: string;
   url: string;
   description: string;
@@ -22,6 +22,13 @@ export const apps: readonly ImantasApp[] = [
     name: "Urlaubsplaner",
     url: "https://vacation.imantas.de",
     description: "Urlaub, Überstunden und Feiertage planen",
+    requiresAuth: true
+  },
+  {
+    id: "contracts",
+    name: "Vertragsmanager",
+    url: "https://contracts.imantas.de",
+    description: "Verträge, Kosten und Fristen im Blick",
     requiresAuth: true
   },
   {
