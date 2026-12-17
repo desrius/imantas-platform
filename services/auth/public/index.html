@@ -11,7 +11,12 @@
   <body>
     <main>
       <a class="brand" href="https://home.imantas.de">IMANTAS</a>
-      <section class="card">
+      <section id="session-check" class="session-check" role="status" aria-live="polite">
+        <span class="spinner" aria-hidden="true"></span>
+        <p id="session-check-message">IMANTAS-Konto wird geprüft…</p>
+        <button id="retry-auth-check" class="text-button" type="button" hidden>Erneut versuchen</button>
+      </section>
+      <section id="auth-card" class="card" hidden>
         <p class="eyebrow">Ein Konto für alle Apps</p>
         <h1 id="title">Willkommen zurück</h1>
         <div class="tabs">

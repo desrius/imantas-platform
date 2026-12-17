@@ -2,6 +2,10 @@ const form = document.querySelector("#auth-form");
 const title = document.querySelector("#title");
 const error = document.querySelector("#error");
 const status = document.querySelector("#status");
+const authCard = document.querySelector("#auth-card");
+const sessionCheck = document.querySelector("#session-check");
+const sessionCheckMessage = document.querySelector("#session-check-message");
+const retryAuthCheck = document.querySelector("#retry-auth-check");
 const nameField = document.querySelector(".name-field");
 const nameInput = nameField.querySelector("input");
 const passwordInput = form.elements.password;
@@ -18,7 +22,12 @@ if (destination) {
     const isLocalOrigin = candidate.protocol === "http:" && (
       candidate.hostname === "localhost" || candidate.hostname === "127.0.0.1"
     );
-    if (isPlatformOrigin || isLocalOrigin) safeDestination = candidate.toString();
+    if (
+      (isPlatformOrigin || isLocalOrigin)
+      && candidate.origin !== location.origin
+    ) {
+      safeDestination = candidate.toString();
+    }
   } catch {
     // Invalid destinations use the central home page.
   }
@@ -40,16 +49,39 @@ if (resetToken) {
   nameInput.required = false;
 }
 
-void fetch("/api/auth/get-session", {
-  credentials: "same-origin",
-  headers: { Accept: "application/json" }
-}).then(async (response) => {
-  if (!response.ok) return;
-  const session = await response.json();
-  if (session?.user && !resetToken) location.replace(safeDestination);
-}).catch(() => {
-  // The sign-in form remains available if the existing-session check fails.
-});
+function showSignIn() {
+  sessionCheck.hidden = true;
+  authCard.hidden = false;
+}
+
+async function checkSession() {
+  retryAuthCheck.hidden = true;
+  sessionCheckMessage.textContent = "IMANTAS-Konto wird geprüft…";
+  try {
+    const response = await fetch("/api/auth/get-session", {
+      credentials: "same-origin",
+      cache: "no-store",
+      headers: { Accept: "application/json" }
+    });
+    if (response.status === 401) {
+      showSignIn();
+      return;
+    }
+    if (!response.ok) throw new Error(`Session check failed (${response.status})`);
+    const session = await response.json();
+    if (session?.user && !resetToken) {
+      location.replace(safeDestination);
+      return;
+    }
+    showSignIn();
+  } catch {
+    sessionCheckMessage.textContent = "Die Anmeldung konnte nicht geprüft werden.";
+    retryAuthCheck.hidden = false;
+  }
+}
+
+retryAuthCheck.addEventListener("click", () => void checkSession());
+void checkSession();
 
 for (const button of document.querySelectorAll("[data-mode]")) {
   button.addEventListener("click", () => {

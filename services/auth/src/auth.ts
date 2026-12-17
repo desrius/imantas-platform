@@ -17,10 +17,27 @@ export type Bindings = {
 
 function allowedOrigins(env: Bindings, requestOrigin: string) {
   return [
+    "https://imantas.de",
+    "https://*.imantas.de",
     ...env.AUTH_ALLOWED_ORIGINS.split(",").map((origin) => origin.trim()),
     env.BETTER_AUTH_URL,
     requestOrigin
   ].filter((origin): origin is string => Boolean(origin));
+}
+
+export function isAllowedOrigin(origin: string, env: Bindings) {
+  const configured = env.AUTH_ALLOWED_ORIGINS
+    .split(",")
+    .map((item) => item.trim());
+  if (configured.includes(origin)) return true;
+
+  try {
+    const url = new URL(origin);
+    return url.protocol === "https:"
+      && (url.hostname === "imantas.de" || url.hostname.endsWith(".imantas.de"));
+  } catch {
+    return false;
+  }
 }
 
 export function createAuth(env: Bindings, requestOrigin: string) {

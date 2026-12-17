@@ -1,6 +1,6 @@
 import { Hono } from "hono";
 import { cors } from "hono/cors";
-import { createAuth, type Bindings } from "./auth";
+import { createAuth, isAllowedOrigin, type Bindings } from "./auth";
 
 type Variables = {
   auth: ReturnType<typeof createAuth>;
@@ -11,13 +11,7 @@ const app = new Hono<{ Bindings: Bindings; Variables: Variables }>();
 app.use(
   "/api/auth/*",
   cors({
-    origin: (origin, c) => {
-      const allowedOrigins = String(c.env.AUTH_ALLOWED_ORIGINS ?? "")
-        .split(",")
-        .map((item) => item.trim())
-        .filter(Boolean);
-      return allowedOrigins.includes(origin) ? origin : null;
-    },
+    origin: (origin, c) => isAllowedOrigin(origin, c.env) ? origin : null,
     allowMethods: ["GET", "POST", "OPTIONS"],
     allowHeaders: ["Accept", "Content-Type", "Authorization"],
     credentials: true,

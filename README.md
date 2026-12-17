@@ -48,7 +48,8 @@ pnpm exec wrangler dev --local
 2. Apply the migration remotely.
 3. Set `BETTER_AUTH_SECRET`, `RESEND_API_KEY` and `RESET_EMAIL_FROM` as Worker secrets.
 4. Set `BETTER_AUTH_URL=https://auth.imantas.de`.
-5. Keep each allowed app origin explicit in `AUTH_ALLOWED_ORIGINS`.
+5. Keep non-platform app origins explicit in `AUTH_ALLOWED_ORIGINS`. HTTPS subdomains of
+   `imantas.de` are trusted by the service and still need valid Better Auth session cookies.
 6. Publish the `@desrius` packages to GitHub Packages and update each app from pinned versions.
 7. Rotate the auth secret only through a planned session-invalidation rollout.
 
