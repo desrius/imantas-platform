@@ -12,7 +12,7 @@ export const AUTH_URL = "https://auth.imantas.de";
 export const apps: readonly ImantasApp[] = [
   {
     id: "home",
-    name: "Home",
+    name: "Meine Apps",
     url: HOME_URL,
     description: "Deine IMANTAS-Apps",
     requiresAuth: false

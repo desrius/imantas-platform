@@ -7,7 +7,7 @@ import { AppHeader, AppShell, HomeLink, UserMenu } from "../dist/index.js";
 test("HomeLink always uses the central dashboard", () => {
   const html = renderToStaticMarkup(React.createElement(HomeLink));
   assert.match(html, /href="https:\/\/home\.imantas\.de"/);
-  assert.match(html, /aria-label="IMANTAS Home"/);
+  assert.match(html, /aria-label="IMANTAS Apps Dashboard"/);
 });
 
 test("AppHeader renders the shared switcher and account slot", () => {

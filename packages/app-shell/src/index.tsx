@@ -18,7 +18,7 @@ export type AppShellProps = {
 
 export function HomeLink({ className = "imantas-wordmark" }: { className?: string }) {
   return (
-    <a className={className} href={HOME_URL} aria-label="IMANTAS Home">
+    <a className={className} href={HOME_URL} aria-label="IMANTAS Apps Dashboard">
       IMANTAS
     </a>
   );
