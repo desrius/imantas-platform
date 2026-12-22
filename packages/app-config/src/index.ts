@@ -1,5 +1,5 @@
 export type ImantasApp = {
-  id: "home" | "vacation" | "contracts" | "news" | "music" | "profile";
+  id: "home" | "vacation" | "contracts" | "news" | "music" | "together" | "profile";
   name: string;
   url: string;
   description: string;
@@ -43,6 +43,13 @@ export const apps: readonly ImantasApp[] = [
     name: "Klaviertraining",
     url: "https://music.imantas.de",
     description: "Harmonie hören, verstehen und üben",
+    requiresAuth: true
+  },
+  {
+    id: "together",
+    name: "Together",
+    url: "https://together.imantas.de",
+    description: "Gemeinsame Notizen, Aufgaben und Boards",
     requiresAuth: true
   },
   {
