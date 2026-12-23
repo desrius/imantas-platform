@@ -1,5 +1,5 @@
 export type ImantasApp = {
-  id: "home" | "vacation" | "contracts" | "news" | "music" | "together" | "profile";
+  id: "home" | "vacation" | "contracts" | "news" | "music" | "together" | "bible" | "prayer" | "profile";
   name: string;
   url: string;
   description: string;
@@ -50,6 +50,20 @@ export const apps: readonly ImantasApp[] = [
     name: "Together",
     url: "https://together.imantas.de",
     description: "Gemeinsame Notizen, Aufgaben und Boards",
+    requiresAuth: true
+  },
+  {
+    id: "bible",
+    name: "Bibel",
+    url: "https://bible.imantas.de",
+    description: "Bibel in verschiedenen Übersetzungen lesen",
+    requiresAuth: false
+  },
+  {
+    id: "prayer",
+    name: "Gebet",
+    url: "https://prayer.imantas.de",
+    description: "Ein privater Ort für Gebetsanliegen",
     requiresAuth: true
   },
   {
