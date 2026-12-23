@@ -1,12 +1,30 @@
-.imantas-app-shell { min-height: 100vh; color: var(--imantas-ink, #171c1a); }
-.imantas-app-header { position: sticky; z-index: 20; top: 0; display: flex; min-height: 64px; align-items: center; gap: 24px; padding: 0 28px; border-bottom: 1px solid var(--imantas-line, #d8d8ce); background: color-mix(in srgb, var(--imantas-surface, #fffefa) 94%, transparent); backdrop-filter: blur(12px); }
+.imantas-app-shell { min-height: 100vh; background: var(--imantas-paper, #f4f1ea); color: var(--imantas-ink, #171c1a); }
+.imantas-app-header { position: sticky; z-index: 20; top: 0; display: flex; min-height: 64px; align-items: center; gap: 24px; padding: 0 28px; border-bottom: 1px solid var(--imantas-line, #d8d8ce); background: var(--imantas-header, color-mix(in srgb, var(--imantas-surface, #fffefa) 94%, transparent)); color: var(--imantas-ink, #171c1a); backdrop-filter: blur(12px); }
 .imantas-wordmark { color: inherit; font: 800 14px ui-sans-serif, system-ui, sans-serif; letter-spacing: .14em; text-decoration: none; }
+.imantas-wordmark::after { display: inline-block; width: 6px; height: 6px; margin-left: 4px; border-radius: 50%; background: var(--imantas-clay, #ff5a36); content: ""; }
 .imantas-local-nav { display: flex; align-items: center; gap: 18px; margin-right: auto; }
 .imantas-local-nav a { color: var(--imantas-muted, #59635e); font-size: 13px; text-decoration: none; }
 .imantas-header-actions { display: flex; align-items: center; gap: 12px; margin-left: auto; }
-.imantas-user-menu { display: flex; align-items: center; gap: 12px; }
-.imantas-app-switcher select { max-width: 180px; padding: 8px 10px; border: 1px solid var(--imantas-line, #d8d8ce); border-radius: var(--imantas-radius, 12px); background: var(--imantas-surface, #fffefa); color: inherit; }
+.imantas-user-menu { display: grid; gap: 8px; }
 .imantas-account-name { font-size: 13px; font-weight: 650; }
+.imantas-settings { position: relative; }
+.imantas-settings summary { list-style: none; }
+.imantas-settings summary::-webkit-details-marker { display: none; }
+.imantas-settings-trigger { display: flex; width: 40px; height: 40px; flex: 0 0 40px; align-items: center; justify-content: center; padding: 0; border: 1px solid var(--imantas-line, #d8d8ce); border-radius: 50%; background: var(--imantas-surface, #fffefa); color: var(--imantas-ink, #171c1a); cursor: pointer; }
+.imantas-settings-trigger:hover, .imantas-settings[open] .imantas-settings-trigger { border-color: var(--imantas-green, #1f6250); }
+.imantas-settings-trigger svg { display: block; width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
+.imantas-settings-menu { position: absolute; z-index: 30; top: calc(100% + 10px); right: 0; display: grid; gap: 4px; width: min(310px, calc(100vw - 32px)); padding: 10px; border: 1px solid var(--imantas-line, #d8d8ce); border-radius: 16px; background: var(--imantas-surface, #fffefa); box-shadow: 0 18px 55px rgb(0 0 0 / 18%); color: var(--imantas-ink, #171c1a); }
+.imantas-settings-heading { display: grid; gap: 2px; padding: 8px 10px 12px; border-bottom: 1px solid var(--imantas-line, #d8d8ce); }
+.imantas-settings-heading strong { font-size: 14px; }
+.imantas-settings-heading span { color: var(--imantas-muted, #59635e); font-size: 12px; overflow-wrap: anywhere; }
+.imantas-settings-field { display: grid; gap: 6px; padding: 9px 10px; font-size: 12px; font-weight: 700; }
+.imantas-settings-field select { width: 100%; min-height: 40px; padding: 8px 10px; border: 1px solid var(--imantas-line, #d8d8ce); border-radius: 10px; background: var(--imantas-paper, #f4f1ea); color: inherit; font: inherit; }
+.imantas-settings-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 44px; padding: 8px 10px; border: 0; border-radius: 10px; background: transparent; color: inherit; cursor: pointer; text-align: left; }
+.imantas-settings-row:hover { background: color-mix(in srgb, var(--imantas-green, #1f6250) 10%, transparent); }
+.imantas-settings-row span { font-size: 13px; }
+.imantas-settings-row strong { color: var(--imantas-green, #1f6250); font-size: 12px; }
+.imantas-settings-account { padding: 8px 10px 2px; border-top: 1px solid var(--imantas-line, #d8d8ce); }
+.imantas-settings-account :is(button, a) { justify-content: start; width: 100%; color: var(--imantas-ink, #171c1a); }
 .imantas-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 700px) {
   .imantas-app-header { gap: 12px; padding: 0 16px; }
