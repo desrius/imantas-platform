@@ -1,5 +1,5 @@
 import { apps, HOME_URL, type ImantasApp } from "@desrius/app-config";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 export type ImantasTheme = "light" | "dark";
 const THEME_STORAGE_KEY = "imantas-theme";
@@ -80,6 +80,7 @@ export function AppHeader({
   appCatalog = apps
 }: AppHeaderProps) {
   const [theme, setTheme] = useState<ImantasTheme>("light");
+  const settingsRef = useRef<HTMLDetailsElement>(null);
 
   useEffect(() => {
     const initial = initializeImantasTheme();
@@ -92,6 +93,27 @@ export function AppHeader({
     return () => window.removeEventListener("imantas-theme-change", update);
   }, []);
 
+  useEffect(() => {
+    const closeOnOutsideClick = (event: PointerEvent) => {
+      const settings = settingsRef.current;
+      if (settings?.open && event.target instanceof Node && !settings.contains(event.target)) {
+        settings.open = false;
+      }
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      const settings = settingsRef.current;
+      if (event.key !== "Escape" || !settings?.open) return;
+      settings.open = false;
+      settings.querySelector("summary")?.focus();
+    };
+    document.addEventListener("pointerdown", closeOnOutsideClick);
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", closeOnOutsideClick);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, []);
+
   return (
     <header className="imantas-app-header">
       <HomeLink />
@@ -100,7 +122,7 @@ export function AppHeader({
       </nav>
       <div className="imantas-header-actions">
         {accountName && <span className="imantas-account-name">{accountName}</span>}
-        <details className="imantas-settings">
+        <details className="imantas-settings" ref={settingsRef}>
           <summary className="imantas-settings-trigger" aria-label="Einstellungen öffnen" title="Einstellungen">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M4 7h6M14 7h6M4 17h2M10 17h10" />
