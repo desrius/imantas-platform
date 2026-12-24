@@ -1,7 +1,7 @@
 .imantas-app-shell { min-height: 100vh; background: var(--imantas-paper, #f4f1ea); color: var(--imantas-ink, #171c1a); }
 .imantas-app-header { position: sticky; z-index: 20; top: 0; display: flex; min-height: 64px; align-items: center; gap: 24px; padding: 0 28px; border-bottom: 1px solid var(--imantas-line, #d8d8ce); background: var(--imantas-header, color-mix(in srgb, var(--imantas-surface, #fffefa) 94%, transparent)); color: var(--imantas-ink, #171c1a); backdrop-filter: blur(12px); }
 .imantas-wordmark { color: inherit; font: 800 14px ui-sans-serif, system-ui, sans-serif; letter-spacing: .14em; text-decoration: none; }
-.imantas-wordmark::after { display: inline-block; width: 6px; height: 6px; margin-left: 4px; border-radius: 50%; background: var(--imantas-clay, #ff5a36); content: ""; }
+.imantas-wordmark::after { display: inline-block; width: 6px; height: 6px; margin-left: 4px; background: var(--imantas-clay, #ff5a36); content: ""; }
 .imantas-local-nav { display: flex; align-items: center; gap: 18px; margin-right: auto; }
 .imantas-local-nav a { color: var(--imantas-muted, #59635e); font-size: 13px; text-decoration: none; }
 .imantas-header-actions { display: flex; align-items: center; gap: 12px; margin-left: auto; }
