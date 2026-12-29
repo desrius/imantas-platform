@@ -1,5 +1,5 @@
 export type ImantasApp = {
-  id: "home" | "vacation" | "contracts" | "news" | "music" | "together" | "bible" | "prayer" | "profile";
+  id: "home" | "vacation" | "contracts" | "property" | "news" | "music" | "together" | "bible" | "prayer" | "profile";
   name: string;
   url: string;
   description: string;
@@ -29,6 +29,13 @@ export const apps: readonly ImantasApp[] = [
     name: "Vertragsmanager",
     url: "https://contracts.imantas.de",
     description: "Verträge, Kosten und Fristen im Blick",
+    requiresAuth: true
+  },
+  {
+    id: "property",
+    name: "ImmoPlan",
+    url: "https://property.imantas.de",
+    description: "Immobilienkredit und tragbaren Kaufpreis berechnen",
     requiresAuth: true
   },
   {
